@@ -1,0 +1,435 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2411E5980DE4C7B9C15B51C5 /* BehaviorState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB2AE7D1F2C0F625C7CB248D /* BehaviorState.swift */; };
+		2585E1FB7E27EB63C5F108F1 /* PetPositioningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16BEF21141080A08FC51E03 /* PetPositioningTests.swift */; };
+		2A7E4F6D08F379DB11A8A8DB /* AmeathMacOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1961502AB050051D3E4F44B7 /* AmeathMacOSTests.swift */; };
+		3710FCCCD1B46AE2EC207F7B /* PetSettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE989A0DD30F266484F4E1E3 /* PetSettingsStoreTests.swift */; };
+		4535B91203AC40FC301A1163 /* AmeathMacOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A294DF997AF8A1C1444DD2 /* AmeathMacOSApp.swift */; };
+		4601AF28D4EB59B47F347A6B /* BehaviorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE83345FD22290E3BA7972DE /* BehaviorConfig.swift */; };
+		48DF3F72D9822F65BD1BB7C7 /* BehaviorEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233A33627917864840BD085D /* BehaviorEngine.swift */; };
+		9EB470FD4372323421EEEAEB /* BehaviorEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8CE8A6C07628C37552C4F2F /* BehaviorEngineTests.swift */; };
+		AD9036A7924ED37F5DFD96F4 /* PetPositioning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 781FA8B7C8C2DC2AD3FB0668 /* PetPositioning.swift */; };
+		D3CFF3DA0D7E0BBA781D6857 /* PetSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBEC51BDAC6F826114D307A5 /* PetSettingsStore.swift */; };
+		FB4C3DBD32E4127DB6030350 /* PetSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B58DD73435F3D2C04A0C2A8 /* PetSettings.swift */; };
+		FD0617390643B83647AA3F55 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D1EB3D9C3F6D3F064F4C64 /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		20293D750B0180AE32FD686B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D9986B07853F8F0A1971B1A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 20B5FA6C06619EECA2C9D98D;
+			remoteInfo = AmeathMacOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1961502AB050051D3E4F44B7 /* AmeathMacOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmeathMacOSTests.swift; sourceTree = "<group>"; };
+		233A33627917864840BD085D /* BehaviorEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorEngine.swift; sourceTree = "<group>"; };
+		605BDA443F908CAD7EC16274 /* AmeathMacOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AmeathMacOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		61D1EB3D9C3F6D3F064F4C64 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6B58DD73435F3D2C04A0C2A8 /* PetSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSettings.swift; sourceTree = "<group>"; };
+		781FA8B7C8C2DC2AD3FB0668 /* PetPositioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPositioning.swift; sourceTree = "<group>"; };
+		C16BEF21141080A08FC51E03 /* PetPositioningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPositioningTests.swift; sourceTree = "<group>"; };
+		CB2AE7D1F2C0F625C7CB248D /* BehaviorState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorState.swift; sourceTree = "<group>"; };
+		DBEC51BDAC6F826114D307A5 /* PetSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSettingsStore.swift; sourceTree = "<group>"; };
+		DC0C7173D7C15224CDF4ECAE /* AmeathMacOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AmeathMacOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE83345FD22290E3BA7972DE /* BehaviorConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorConfig.swift; sourceTree = "<group>"; };
+		E0A294DF997AF8A1C1444DD2 /* AmeathMacOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmeathMacOSApp.swift; sourceTree = "<group>"; };
+		E8CE8A6C07628C37552C4F2F /* BehaviorEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorEngineTests.swift; sourceTree = "<group>"; };
+		FE989A0DD30F266484F4E1E3 /* PetSettingsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSettingsStoreTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		27FF63EA9ED82E6E348E5CFB /* PetCore */ = {
+			isa = PBXGroup;
+			children = (
+				DE83345FD22290E3BA7972DE /* BehaviorConfig.swift */,
+				233A33627917864840BD085D /* BehaviorEngine.swift */,
+				CB2AE7D1F2C0F625C7CB248D /* BehaviorState.swift */,
+				781FA8B7C8C2DC2AD3FB0668 /* PetPositioning.swift */,
+				6B58DD73435F3D2C04A0C2A8 /* PetSettings.swift */,
+				DBEC51BDAC6F826114D307A5 /* PetSettingsStore.swift */,
+			);
+			name = PetCore;
+			path = AmeathMacOS/PetCore;
+			sourceTree = "<group>";
+		};
+		2B498B4FA946BE3E1B4E85CB /* AmeathMacOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				1961502AB050051D3E4F44B7 /* AmeathMacOSTests.swift */,
+				E8CE8A6C07628C37552C4F2F /* BehaviorEngineTests.swift */,
+				C16BEF21141080A08FC51E03 /* PetPositioningTests.swift */,
+				FE989A0DD30F266484F4E1E3 /* PetSettingsStoreTests.swift */,
+			);
+			path = AmeathMacOSTests;
+			sourceTree = "<group>";
+		};
+		413F4D7FD321BC0AC4180A67 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DC0C7173D7C15224CDF4ECAE /* AmeathMacOS.app */,
+				605BDA443F908CAD7EC16274 /* AmeathMacOSTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E0039490C9508F712AF8A554 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E0A294DF997AF8A1C1444DD2 /* AmeathMacOSApp.swift */,
+				61D1EB3D9C3F6D3F064F4C64 /* AppDelegate.swift */,
+			);
+			name = App;
+			path = AmeathMacOS/App;
+			sourceTree = "<group>";
+		};
+		EAD23D8D8419DD2C53CF05E1 = {
+			isa = PBXGroup;
+			children = (
+				2B498B4FA946BE3E1B4E85CB /* AmeathMacOSTests */,
+				E0039490C9508F712AF8A554 /* App */,
+				27FF63EA9ED82E6E348E5CFB /* PetCore */,
+				413F4D7FD321BC0AC4180A67 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		20B5FA6C06619EECA2C9D98D /* AmeathMacOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 284180201D35FD4B771B0EA5 /* Build configuration list for PBXNativeTarget "AmeathMacOS" */;
+			buildPhases = (
+				2BCA247C634D621C8C14CB48 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AmeathMacOS;
+			packageProductDependencies = (
+			);
+			productName = AmeathMacOS;
+			productReference = DC0C7173D7C15224CDF4ECAE /* AmeathMacOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5029C66CD02FA1A687B59DC5 /* AmeathMacOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 285D78FDEFDAC56228F0627B /* Build configuration list for PBXNativeTarget "AmeathMacOSTests" */;
+			buildPhases = (
+				A5B9C05FCEF8B6D0608C39E8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BDE07CA45012314CBB90D1B0 /* PBXTargetDependency */,
+			);
+			name = AmeathMacOSTests;
+			packageProductDependencies = (
+			);
+			productName = AmeathMacOSTests;
+			productReference = 605BDA443F908CAD7EC16274 /* AmeathMacOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4D9986B07853F8F0A1971B1A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 896B674784B8BFCBFF2BDCCB /* Build configuration list for PBXProject "AmeathMacOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EAD23D8D8419DD2C53CF05E1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 413F4D7FD321BC0AC4180A67 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				20B5FA6C06619EECA2C9D98D /* AmeathMacOS */,
+				5029C66CD02FA1A687B59DC5 /* AmeathMacOSTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2BCA247C634D621C8C14CB48 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4535B91203AC40FC301A1163 /* AmeathMacOSApp.swift in Sources */,
+				FD0617390643B83647AA3F55 /* AppDelegate.swift in Sources */,
+				4601AF28D4EB59B47F347A6B /* BehaviorConfig.swift in Sources */,
+				48DF3F72D9822F65BD1BB7C7 /* BehaviorEngine.swift in Sources */,
+				2411E5980DE4C7B9C15B51C5 /* BehaviorState.swift in Sources */,
+				AD9036A7924ED37F5DFD96F4 /* PetPositioning.swift in Sources */,
+				FB4C3DBD32E4127DB6030350 /* PetSettings.swift in Sources */,
+				D3CFF3DA0D7E0BBA781D6857 /* PetSettingsStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5B9C05FCEF8B6D0608C39E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A7E4F6D08F379DB11A8A8DB /* AmeathMacOSTests.swift in Sources */,
+				9EB470FD4372323421EEEAEB /* BehaviorEngineTests.swift in Sources */,
+				2585E1FB7E27EB63C5F108F1 /* PetPositioningTests.swift in Sources */,
+				3710FCCCD1B46AE2EC207F7B /* PetSettingsStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BDE07CA45012314CBB90D1B0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 20B5FA6C06619EECA2C9D98D /* AmeathMacOS */;
+			targetProxy = 20293D750B0180AE32FD686B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2911904C6C79789A4E3FC7D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwx.AmeathMacOSTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AmeathMacOS.app/Contents/MacOS/AmeathMacOS";
+			};
+			name = Debug;
+		};
+		65A591EBD7689F40C80DC8E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwx.AmeathMacOS;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		74DDAD05C2E93D528722CBB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CFB7AEDD7B13801A5D7FBB84 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwx.AmeathMacOSTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AmeathMacOS.app/Contents/MacOS/AmeathMacOS";
+			};
+			name = Release;
+		};
+		D2859BD5ACB96D843DF7626F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwx.AmeathMacOS;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D8D1CEC3CEC709B128E4101B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		284180201D35FD4B771B0EA5 /* Build configuration list for PBXNativeTarget "AmeathMacOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65A591EBD7689F40C80DC8E1 /* Debug */,
+				D2859BD5ACB96D843DF7626F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		285D78FDEFDAC56228F0627B /* Build configuration list for PBXNativeTarget "AmeathMacOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2911904C6C79789A4E3FC7D3 /* Debug */,
+				CFB7AEDD7B13801A5D7FBB84 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		896B674784B8BFCBFF2BDCCB /* Build configuration list for PBXProject "AmeathMacOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D8D1CEC3CEC709B128E4101B /* Debug */,
+				74DDAD05C2E93D528722CBB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4D9986B07853F8F0A1971B1A /* Project object */;
+}

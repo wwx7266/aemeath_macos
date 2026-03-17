@@ -1,0 +1,34 @@
+name: AmeathMacOS
+options:
+  bundleIdPrefix: com.wwx
+  deploymentTarget:
+    macOS: "14.0"
+targets:
+  AmeathMacOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: AmeathMacOS/App
+      - path: AmeathMacOS/PetCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wwx.AmeathMacOS
+        SWIFT_VERSION: 5.0
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.entertainment
+    scheme:
+      testTargets:
+        - AmeathMacOSTests
+  AmeathMacOSTests:
+    type: bundle.unit-test
+    platform: macOS
+    hostApplication: AmeathMacOS
+    sources:
+      - path: AmeathMacOSTests
+    dependencies:
+      - target: AmeathMacOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wwx.AmeathMacOSTests
+        SWIFT_VERSION: 5.0
+        GENERATE_INFOPLIST_FILE: YES
