@@ -10,6 +10,9 @@ targets:
     sources:
       - path: AmeathMacOS/App
       - path: AmeathMacOS/PetCore
+      - path: AmeathMacOS/PetUI
+      - path: AmeathMacOS/Resources
+        type: folder
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wwx.AmeathMacOS
