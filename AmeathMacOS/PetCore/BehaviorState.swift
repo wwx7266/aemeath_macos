@@ -3,6 +3,7 @@ enum BehaviorState: Equatable {
     case wander
     case follow
     case rest
+    case drag
 
     var resourceDirectoryName: String {
         switch self {
@@ -14,6 +15,8 @@ enum BehaviorState: Equatable {
             return "follow"
         case .rest:
             return "rest"
+        case .drag:
+            return "drag"
         }
     }
 }

@@ -51,4 +51,23 @@ final class PetAnimatorTests: XCTestCase {
 
         XCTAssertEqual(animator.currentFrameImage?.size.width, 20)
     }
+
+    func test_playUsesProvidedFrameInterval() {
+        let asset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "idle1"
+        )
+        let animator = PetAnimator(
+            assets: [.idle: asset],
+            frames: [.idle: [NSImage(size: NSSize(width: 16, height: 16))]],
+            frameIntervals: [.idle: 0.2]
+        )
+
+        animator.play(.idle)
+
+        XCTAssertEqual(animator.currentFrameInterval, 0.2)
+    }
 }

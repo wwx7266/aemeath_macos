@@ -1,6 +1,11 @@
 import AppKit
 import ImageIO
 
+struct GIFFrames {
+    let images: [NSImage]
+    let frameDelay: TimeInterval
+}
+
 struct GIFFrameLoader {
     let bundle: Bundle
     let basePaths: [String]
@@ -10,7 +15,7 @@ struct GIFFrameLoader {
         self.basePaths = basePaths
     }
 
-    func loadFrames(named resourceName: String) throws -> [NSImage] {
+    func loadFrames(named resourceName: String) throws -> GIFFrames {
         let url = basePaths.compactMap { basePath in
             bundle.url(forResource: resourceName, withExtension: "gif", subdirectory: basePath)
         }.first
@@ -34,7 +39,29 @@ struct GIFFrameLoader {
             throw GIFFrameLoaderError.noFrames(resourceName)
         }
 
-        return frames
+        return GIFFrames(
+            images: frames,
+            frameDelay: frameDelay(from: source)
+        )
+    }
+
+    private func frameDelay(from source: CGImageSource) -> TimeInterval {
+        guard
+            let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+            let gifProperties = properties[kCGImagePropertyGIFDictionary] as? [CFString: Any]
+        else {
+            return 1.0 / 12.0
+        }
+
+        if let unclamped = gifProperties[kCGImagePropertyGIFUnclampedDelayTime] as? Double, unclamped > 0 {
+            return unclamped
+        }
+
+        if let delay = gifProperties[kCGImagePropertyGIFDelayTime] as? Double, delay > 0 {
+            return delay
+        }
+
+        return 1.0 / 12.0
     }
 }
 

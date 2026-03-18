@@ -3,6 +3,7 @@ import AppKit
 final class PetAnimator {
     private let assets: [BehaviorState: AnimationAsset]
     private let frames: [BehaviorState: [NSImage]]
+    private let frameIntervals: [BehaviorState: TimeInterval]
     private var currentAsset: AnimationAsset?
     private var currentFrames: [NSImage] = []
     private var currentFrameIndex = 0
@@ -13,10 +14,12 @@ final class PetAnimator {
 
     init(
         assets: [BehaviorState: AnimationAsset] = [:],
-        frames: [BehaviorState: [NSImage]] = [:]
+        frames: [BehaviorState: [NSImage]] = [:],
+        frameIntervals: [BehaviorState: TimeInterval] = [:]
     ) {
         self.assets = assets
         self.frames = frames
+        self.frameIntervals = frameIntervals
     }
 
     func play(_ action: BehaviorState) {
@@ -34,7 +37,7 @@ final class PetAnimator {
         currentFrameIndex = 0
         currentFrameImage = firstFrame
         currentFrameName = asset.resourceName
-        currentFrameInterval = 1.0 / max(asset.frameRate, 1.0)
+        currentFrameInterval = frameIntervals[action] ?? (1.0 / max(asset.frameRate, 1.0))
     }
 
     func tick() {

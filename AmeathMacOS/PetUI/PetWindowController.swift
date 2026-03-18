@@ -24,7 +24,7 @@ final class PetWindowController: NSWindowController {
 
         let assetLoader = AnimationAssetLoader()
         let frameLoader = GIFFrameLoader()
-        let states: [BehaviorState] = [.idle, .wander, .follow, .rest]
+        let states: [BehaviorState] = [.idle, .wander, .follow, .rest, .drag]
         let assets: [BehaviorState: AnimationAsset] = Dictionary(uniqueKeysWithValues: states.compactMap { state in
             guard let asset = try? assetLoader.loadAsset(for: state) else {
                 return nil
@@ -32,12 +32,18 @@ final class PetWindowController: NSWindowController {
             return (state, asset)
         })
         let frames: [BehaviorState: [NSImage]] = Dictionary(uniqueKeysWithValues: assets.compactMap { state, asset in
-            guard let actionFrames = try? frameLoader.loadFrames(named: asset.resourceName) else {
+            guard let decoded = try? frameLoader.loadFrames(named: asset.resourceName) else {
                 return nil
             }
-            return (state, actionFrames)
+            return (state, decoded.images)
         })
-        self.animator = animator ?? PetAnimator(assets: assets, frames: frames)
+        let frameIntervals: [BehaviorState: TimeInterval] = Dictionary(uniqueKeysWithValues: assets.compactMap { state, asset in
+            guard let decoded = try? frameLoader.loadFrames(named: asset.resourceName) else {
+                return nil
+            }
+            return (state, decoded.frameDelay)
+        })
+        self.animator = animator ?? PetAnimator(assets: assets, frames: frames, frameIntervals: frameIntervals)
 
         let window = PetWindow(
             contentRect: NSRect(x: currentSettings.lastKnownX, y: currentSettings.lastKnownY, width: 160, height: 160),
@@ -90,6 +96,8 @@ final class PetWindowController: NSWindowController {
 
         switch recognizer.state {
         case .began:
+            animator.play(.drag)
+            syncHostingView()
             dragStartLocation = location
             dragInitialOrigin = window.frame.origin
         case .changed:
@@ -107,9 +115,17 @@ final class PetWindowController: NSWindowController {
             window.setFrameOrigin(clamped)
             persist(position: clamped)
         default:
+            animator.play(.idle)
+            syncHostingView()
             dragStartLocation = nil
             dragInitialOrigin = nil
         }
+    }
+
+    func beginDragForTesting(at point: CGPoint) {
+        animator.play(.drag)
+        syncHostingView()
+        dragStartLocation = point
     }
 
     private func persist(position: CGPoint) {

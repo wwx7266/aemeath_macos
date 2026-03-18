@@ -8,7 +8,15 @@ final class GIFFrameLoaderTests: XCTestCase {
 
         let frames = try loader.loadFrames(named: "idle1")
 
-        XCTAssertGreaterThan(frames.count, 1)
-        XCTAssertEqual(frames.first?.size.width, 200)
+        XCTAssertGreaterThan(frames.images.count, 1)
+        XCTAssertEqual(frames.images.first?.size.width, 200)
+    }
+
+    func test_mainBundleReadsPositiveFrameDelayFromGIF() throws {
+        let loader = GIFFrameLoader(bundle: .main)
+
+        let frames = try loader.loadFrames(named: "idle1")
+
+        XCTAssertGreaterThan(frames.frameDelay, 0)
     }
 }
