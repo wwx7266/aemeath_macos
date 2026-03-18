@@ -8,7 +8,12 @@ final class PetSettingsStoreTests: XCTestCase {
         let userDefaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         userDefaults.removePersistentDomain(forName: suiteName)
         let store = PetSettingsStore(userDefaults: userDefaults)
-        let settings = PetSettings.defaults
+        var settings = PetSettings.defaults
+        settings.followMouse = true
+        settings.clickThrough = true
+        settings.displayPriority = .desktop
+        settings.wanderIdleStayMode = .alwaysMove
+        settings.screenSnapEnabled = true
 
         try store.save(settings)
         let loaded = try store.load()

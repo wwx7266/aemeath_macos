@@ -3,6 +3,11 @@ struct PetSettings: Codable, Equatable {
     var opacity: Double
     var isVisible: Bool
     var launchAtLogin: Bool
+    var followMouse: Bool
+    var clickThrough: Bool
+    var displayPriority: PetDisplayPriority
+    var wanderIdleStayMode: WanderIdleStayMode
+    var screenSnapEnabled: Bool
     var lastKnownX: Double
     var lastKnownY: Double
 
@@ -11,6 +16,11 @@ struct PetSettings: Codable, Equatable {
         opacity: 1.0,
         isVisible: true,
         launchAtLogin: false,
+        followMouse: false,
+        clickThrough: false,
+        displayPriority: .floating,
+        wanderIdleStayMode: .alwaysPause,
+        screenSnapEnabled: false,
         lastKnownX: 300,
         lastKnownY: 300
     )
