@@ -4,6 +4,9 @@ final class PetAnimator {
     private let assets: [BehaviorState: AnimationAsset]
     private let frames: [BehaviorState: [NSImage]]
     private let frameIntervals: [BehaviorState: TimeInterval]
+    private let namedAssets: [String: AnimationAsset]
+    private let namedFrames: [String: [NSImage]]
+    private let namedFrameIntervals: [String: TimeInterval]
     private var currentAsset: AnimationAsset?
     private var currentFrames: [NSImage] = []
     private var currentFrameIndex = 0
@@ -15,11 +18,17 @@ final class PetAnimator {
     init(
         assets: [BehaviorState: AnimationAsset] = [:],
         frames: [BehaviorState: [NSImage]] = [:],
-        frameIntervals: [BehaviorState: TimeInterval] = [:]
+        frameIntervals: [BehaviorState: TimeInterval] = [:],
+        namedAssets: [String: AnimationAsset] = [:],
+        namedFrames: [String: [NSImage]] = [:],
+        namedFrameIntervals: [String: TimeInterval] = [:]
     ) {
         self.assets = assets
         self.frames = frames
         self.frameIntervals = frameIntervals
+        self.namedAssets = namedAssets
+        self.namedFrames = namedFrames
+        self.namedFrameIntervals = namedFrameIntervals
     }
 
     func play(_ action: BehaviorState) {
@@ -32,12 +41,35 @@ final class PetAnimator {
             return
         }
 
+        play(asset: asset, frames: actionFrames, firstFrame: firstFrame, frameInterval: frameIntervals[action] ?? (1.0 / max(asset.frameRate, 1.0)))
+    }
+
+    @discardableResult
+    func playResource(named resourceName: String) -> Bool {
+        guard
+            let asset = namedAssets[resourceName],
+            let resourceFrames = namedFrames[resourceName],
+            let firstFrame = resourceFrames.first
+        else {
+            return false
+        }
+
+        play(
+            asset: asset,
+            frames: resourceFrames,
+            firstFrame: firstFrame,
+            frameInterval: namedFrameIntervals[resourceName] ?? (1.0 / max(asset.frameRate, 1.0))
+        )
+        return true
+    }
+
+    private func play(asset: AnimationAsset, frames: [NSImage], firstFrame: NSImage, frameInterval: TimeInterval) {
         currentAsset = asset
-        currentFrames = actionFrames
+        currentFrames = frames
         currentFrameIndex = 0
         currentFrameImage = firstFrame
         currentFrameName = asset.resourceName
-        currentFrameInterval = frameIntervals[action] ?? (1.0 / max(asset.frameRate, 1.0))
+        currentFrameInterval = frameInterval
     }
 
     func tick() {

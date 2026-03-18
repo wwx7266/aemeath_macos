@@ -2,6 +2,14 @@ import XCTest
 @testable import AmeathMacOS
 
 final class PetWindowControllerTests: XCTestCase {
+    private final class StubForegroundWindowProvider: ForegroundWindowFrameProviding {
+        var frame: CGRect?
+
+        func frontmostWindowFrame() -> CGRect? {
+            frame
+        }
+    }
+
     func test_windowCanBecomeKeyForInteraction() {
         let controller = PetWindowController()
 
@@ -87,6 +95,143 @@ final class PetWindowControllerTests: XCTestCase {
         XCTAssertEqual(loaded.clickThrough, true)
         XCTAssertEqual(loaded.lastKnownX, 512)
         XCTAssertEqual(loaded.lastKnownY, 256)
+    }
+
+    func test_followMouseBehaviorSwitchesAnimatorToFollowResource() throws {
+        let suiteName = "PetWindowControllerTests.followMouse"
+        let userDefaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        userDefaults.removePersistentDomain(forName: suiteName)
+        var settings = PetSettings.defaults
+        settings.followMouse = true
+        try PetSettingsStore(userDefaults: userDefaults).save(settings)
+
+        let moveAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "move"
+        )
+        let idleAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "idle1"
+        )
+        let animator = PetAnimator(
+            assets: [.idle: idleAsset, .wander: moveAsset, .follow: moveAsset, .curious: moveAsset, .rest: idleAsset, .drag: moveAsset],
+            frames: [
+                .idle: [Self.emptyImage()],
+                .wander: [Self.emptyImage()],
+                .follow: [Self.emptyImage()],
+                .curious: [Self.emptyImage()],
+                .rest: [Self.emptyImage()],
+                .drag: [Self.emptyImage()]
+            ]
+        )
+        let controller = PetWindowController(
+            settingsStore: PetSettingsStore(userDefaults: userDefaults),
+            animator: animator
+        )
+
+        controller.updateBehaviorForTesting(pointerLocation: CGPoint(x: 520, y: 520))
+
+        XCTAssertEqual(animator.currentFrameName, "move")
+    }
+
+    func test_pausedSnappedPetUsesScreenAnimationVariant() throws {
+        let suiteName = "PetWindowControllerTests.screenSnap"
+        let userDefaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        userDefaults.removePersistentDomain(forName: suiteName)
+        var settings = PetSettings.defaults
+        settings.screenSnapEnabled = true
+        settings.lastKnownX = 320
+        settings.lastKnownY = 180
+        try PetSettingsStore(userDefaults: userDefaults).save(settings)
+        let provider = StubForegroundWindowProvider()
+        provider.frame = CGRect(x: 640, y: 360, width: 500, height: 320)
+
+        let idleAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "idle1"
+        )
+        let screenAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "screen1"
+        )
+        let animator = PetAnimator(
+            assets: [.idle: idleAsset, .rest: idleAsset],
+            frames: [.idle: [Self.emptyImage()], .rest: [Self.emptyImage()]],
+            namedAssets: ["screen1": screenAsset],
+            namedFrames: ["screen1": [Self.emptyImage()]]
+        )
+        let controller = PetWindowController(
+            settingsStore: PetSettingsStore(userDefaults: userDefaults),
+            animator: animator,
+            foregroundWindowProvider: provider
+        )
+
+        controller.showPet()
+        controller.setPaused(true)
+        controller.syncPresentationForTesting(visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900), variantIndex: 0)
+
+        XCTAssertEqual(animator.currentFrameName, "screen1")
+        XCTAssertEqual(controller.window?.frame.origin, CGPoint(x: 980, y: 525))
+    }
+
+    func test_losingForegroundSnapRestoresPreviousOrigin() throws {
+        let suiteName = "PetWindowControllerTests.screenSnapRestore"
+        let userDefaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        userDefaults.removePersistentDomain(forName: suiteName)
+        var settings = PetSettings.defaults
+        settings.screenSnapEnabled = true
+        settings.lastKnownX = 320
+        settings.lastKnownY = 180
+        try PetSettingsStore(userDefaults: userDefaults).save(settings)
+        let provider = StubForegroundWindowProvider()
+        provider.frame = CGRect(x: 640, y: 360, width: 500, height: 320)
+
+        let idleAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "idle1"
+        )
+        let screenAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "screen1"
+        )
+        let animator = PetAnimator(
+            assets: [.idle: idleAsset, .rest: idleAsset],
+            frames: [.idle: [Self.emptyImage()], .rest: [Self.emptyImage()]],
+            namedAssets: ["screen1": screenAsset],
+            namedFrames: ["screen1": [Self.emptyImage()]]
+        )
+        let controller = PetWindowController(
+            settingsStore: PetSettingsStore(userDefaults: userDefaults),
+            animator: animator,
+            foregroundWindowProvider: provider
+        )
+
+        controller.showPet()
+        controller.setPaused(true)
+        controller.syncPresentationForTesting(visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900), variantIndex: 0)
+
+        provider.frame = nil
+        controller.syncPresentationForTesting(visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900), variantIndex: 0)
+
+        XCTAssertEqual(controller.window?.frame.origin, CGPoint(x: 320, y: 180))
     }
 
     private static func emptyImage() -> NSImage {

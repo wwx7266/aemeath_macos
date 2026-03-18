@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		097D1522B37C69DD925B098A /* PetSnapZoneEvaluatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2A9105A00878BB3FECB016 /* PetSnapZoneEvaluatorTests.swift */; };
 		0B249C0BEC9B48C0FB0E6FB5 /* PetWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CF5AA7C09FA7FE81CEAD83 /* PetWindowController.swift */; };
 		0BF0515AA5F1479F3D2C6261 /* AnimationAssetLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F6D1D6CFB52AC8836FD4E2 /* AnimationAssetLoaderTests.swift */; };
 		0F3B4CCBA5A9C69571581C75 /* PetAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D915780F342D8E8C7AA5D9 /* PetAnimator.swift */; };
@@ -21,15 +22,22 @@
 		4601AF28D4EB59B47F347A6B /* BehaviorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE83345FD22290E3BA7972DE /* BehaviorConfig.swift */; };
 		48DF3F72D9822F65BD1BB7C7 /* BehaviorEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233A33627917864840BD085D /* BehaviorEngine.swift */; };
 		491D4E7FF76FEE18143CC1E6 /* GIFs in Resources */ = {isa = PBXBuildFile; fileRef = 6627DB7DD0B4EFB5CF15D318 /* GIFs */; };
+		4C9F802289CBD0E521064659 /* PetAnimationSelectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BF02E24C917E6F4BC68C13 /* PetAnimationSelectorTests.swift */; };
 		6E65A5126659574C3EAFE97E /* PetDragControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B5D7C8A0C5BA255A6060F2 /* PetDragControllerTests.swift */; };
 		78DE80B25858807A9AECF23D /* PetHostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1601607A73DE0853F2C3D6 /* PetHostingView.swift */; };
+		7EA8D2DD6C1AE280D44538A3 /* PetAnimationSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D50C12106C263EB7010955 /* PetAnimationSelector.swift */; };
+		83AC7CEBE161463F735E227E /* ForegroundWindowFrameProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = C160A870A6F5EE64958914AC /* ForegroundWindowFrameProviding.swift */; };
 		89411DAE74EE38BEF7A1E0DA /* PetDragController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93AFBD6093F96DDD238B2E6 /* PetDragController.swift */; };
 		8E50FAFFBA2CB2FDC3EA374A /* AnimationAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D4B323410DA4F030025C37 /* AnimationAsset.swift */; };
 		9A88EF15AD7DE4ACD4AFF580 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAC946E89252DE27F2C839E /* SettingsViewController.swift */; };
 		9EB470FD4372323421EEEAEB /* BehaviorEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8CE8A6C07628C37552C4F2F /* BehaviorEngineTests.swift */; };
+		9F20BE6DD61E9A1BE9B8936D /* PetSnapZoneEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D77DF9C5B69F268C3828213 /* PetSnapZoneEvaluator.swift */; };
+		A3C00DA4C584F09B32DC74C7 /* PetWindowSnapTargetEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621DA2596811E3123DB833FF /* PetWindowSnapTargetEvaluator.swift */; };
 		A4692CBC6A5F6785213D53E7 /* GIFFrameLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 486EB7B1B52E0436D69383E8 /* GIFFrameLoader.swift */; };
 		A9B7979013FFA8607AD8F4AF /* PetPlaceholderRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2BDC83B04DD6019C25561D /* PetPlaceholderRendererTests.swift */; };
 		AD9036A7924ED37F5DFD96F4 /* PetPositioning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 781FA8B7C8C2DC2AD3FB0668 /* PetPositioning.swift */; };
+		B1A8FE874FF1E1336B1066B7 /* PetMotionSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 308360D09AFD0BC1644603F3 /* PetMotionSnapshot.swift */; };
+		B1F8136D7ECCCDFB9F1D422B /* PetWindowSnapTargetEvaluatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47DE958C0EC418C51AE170E3 /* PetWindowSnapTargetEvaluatorTests.swift */; };
 		BF21414CCA16699235455DE8 /* PetDisplayPriority.swift in Sources */ = {isa = PBXBuildFile; fileRef = 099221F651FB73EAF48D2AF5 /* PetDisplayPriority.swift */; };
 		C0DB5EA57D9126A16A657A32 /* PetPlaceholderRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A034D363BDDD90FF4309AEE /* PetPlaceholderRenderer.swift */; };
 		C9DAEC62965BA070C57DC1CA /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C920485FC2E1454DA179D054 /* AppCoordinator.swift */; };
@@ -58,20 +66,28 @@
 		1961502AB050051D3E4F44B7 /* AmeathMacOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmeathMacOSTests.swift; sourceTree = "<group>"; };
 		233A33627917864840BD085D /* BehaviorEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorEngine.swift; sourceTree = "<group>"; };
 		29B5D7C8A0C5BA255A6060F2 /* PetDragControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetDragControllerTests.swift; sourceTree = "<group>"; };
+		308360D09AFD0BC1644603F3 /* PetMotionSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetMotionSnapshot.swift; sourceTree = "<group>"; };
 		310A97F048BDB7175AEAF8A3 /* PetAnimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAnimatorTests.swift; sourceTree = "<group>"; };
+		41D50C12106C263EB7010955 /* PetAnimationSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAnimationSelector.swift; sourceTree = "<group>"; };
+		47DE958C0EC418C51AE170E3 /* PetWindowSnapTargetEvaluatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowSnapTargetEvaluatorTests.swift; sourceTree = "<group>"; };
 		486EB7B1B52E0436D69383E8 /* GIFFrameLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFFrameLoader.swift; sourceTree = "<group>"; };
 		545019BD7558C8CEC52DF54B /* Animations */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Animations; path = AmeathMacOS/Resources/Animations; sourceTree = SOURCE_ROOT; };
 		605BDA443F908CAD7EC16274 /* AmeathMacOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AmeathMacOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		61D1EB3D9C3F6D3F064F4C64 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		621DA2596811E3123DB833FF /* PetWindowSnapTargetEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowSnapTargetEvaluator.swift; sourceTree = "<group>"; };
 		6627DB7DD0B4EFB5CF15D318 /* GIFs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GIFs; path = AmeathMacOS/Resources/GIFs; sourceTree = SOURCE_ROOT; };
 		6B58DD73435F3D2C04A0C2A8 /* PetSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSettings.swift; sourceTree = "<group>"; };
 		781FA8B7C8C2DC2AD3FB0668 /* PetPositioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPositioning.swift; sourceTree = "<group>"; };
 		7A034D363BDDD90FF4309AEE /* PetPlaceholderRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPlaceholderRenderer.swift; sourceTree = "<group>"; };
+		7D77DF9C5B69F268C3828213 /* PetSnapZoneEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSnapZoneEvaluator.swift; sourceTree = "<group>"; };
 		7EB23E0F3B2BB521244A0679 /* PetWindowControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowControllerTests.swift; sourceTree = "<group>"; };
 		996C48A224EE7A43E77B0396 /* GIFFrameLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFFrameLoaderTests.swift; sourceTree = "<group>"; };
+		9D2A9105A00878BB3FECB016 /* PetSnapZoneEvaluatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSnapZoneEvaluatorTests.swift; sourceTree = "<group>"; };
 		9FAC946E89252DE27F2C839E /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		ABD72737D9E6140A5383088F /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		B1BF02E24C917E6F4BC68C13 /* PetAnimationSelectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAnimationSelectorTests.swift; sourceTree = "<group>"; };
 		BF2BDC83B04DD6019C25561D /* PetPlaceholderRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPlaceholderRendererTests.swift; sourceTree = "<group>"; };
+		C160A870A6F5EE64958914AC /* ForegroundWindowFrameProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForegroundWindowFrameProviding.swift; sourceTree = "<group>"; };
 		C16BEF21141080A08FC51E03 /* PetPositioningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPositioningTests.swift; sourceTree = "<group>"; };
 		C5D4B323410DA4F030025C37 /* AnimationAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationAsset.swift; sourceTree = "<group>"; };
 		C920485FC2E1454DA179D054 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
@@ -97,10 +113,15 @@
 				DE83345FD22290E3BA7972DE /* BehaviorConfig.swift */,
 				233A33627917864840BD085D /* BehaviorEngine.swift */,
 				CB2AE7D1F2C0F625C7CB248D /* BehaviorState.swift */,
+				C160A870A6F5EE64958914AC /* ForegroundWindowFrameProviding.swift */,
+				41D50C12106C263EB7010955 /* PetAnimationSelector.swift */,
 				099221F651FB73EAF48D2AF5 /* PetDisplayPriority.swift */,
+				308360D09AFD0BC1644603F3 /* PetMotionSnapshot.swift */,
 				781FA8B7C8C2DC2AD3FB0668 /* PetPositioning.swift */,
 				6B58DD73435F3D2C04A0C2A8 /* PetSettings.swift */,
 				DBEC51BDAC6F826114D307A5 /* PetSettingsStore.swift */,
+				7D77DF9C5B69F268C3828213 /* PetSnapZoneEvaluator.swift */,
+				621DA2596811E3123DB833FF /* PetWindowSnapTargetEvaluator.swift */,
 			);
 			name = PetCore;
 			path = AmeathMacOS/PetCore;
@@ -113,12 +134,15 @@
 				18F6D1D6CFB52AC8836FD4E2 /* AnimationAssetLoaderTests.swift */,
 				E8CE8A6C07628C37552C4F2F /* BehaviorEngineTests.swift */,
 				996C48A224EE7A43E77B0396 /* GIFFrameLoaderTests.swift */,
+				B1BF02E24C917E6F4BC68C13 /* PetAnimationSelectorTests.swift */,
 				310A97F048BDB7175AEAF8A3 /* PetAnimatorTests.swift */,
 				29B5D7C8A0C5BA255A6060F2 /* PetDragControllerTests.swift */,
 				BF2BDC83B04DD6019C25561D /* PetPlaceholderRendererTests.swift */,
 				C16BEF21141080A08FC51E03 /* PetPositioningTests.swift */,
 				FE989A0DD30F266484F4E1E3 /* PetSettingsStoreTests.swift */,
+				9D2A9105A00878BB3FECB016 /* PetSnapZoneEvaluatorTests.swift */,
 				7EB23E0F3B2BB521244A0679 /* PetWindowControllerTests.swift */,
+				47DE958C0EC418C51AE170E3 /* PetWindowSnapTargetEvaluatorTests.swift */,
 			);
 			path = AmeathMacOSTests;
 			sourceTree = "<group>";
@@ -270,16 +294,21 @@
 				4601AF28D4EB59B47F347A6B /* BehaviorConfig.swift in Sources */,
 				48DF3F72D9822F65BD1BB7C7 /* BehaviorEngine.swift in Sources */,
 				2411E5980DE4C7B9C15B51C5 /* BehaviorState.swift in Sources */,
+				83AC7CEBE161463F735E227E /* ForegroundWindowFrameProviding.swift in Sources */,
 				A4692CBC6A5F6785213D53E7 /* GIFFrameLoader.swift in Sources */,
+				7EA8D2DD6C1AE280D44538A3 /* PetAnimationSelector.swift in Sources */,
 				0F3B4CCBA5A9C69571581C75 /* PetAnimator.swift in Sources */,
 				BF21414CCA16699235455DE8 /* PetDisplayPriority.swift in Sources */,
 				89411DAE74EE38BEF7A1E0DA /* PetDragController.swift in Sources */,
 				78DE80B25858807A9AECF23D /* PetHostingView.swift in Sources */,
+				B1A8FE874FF1E1336B1066B7 /* PetMotionSnapshot.swift in Sources */,
 				C0DB5EA57D9126A16A657A32 /* PetPlaceholderRenderer.swift in Sources */,
 				AD9036A7924ED37F5DFD96F4 /* PetPositioning.swift in Sources */,
 				FB4C3DBD32E4127DB6030350 /* PetSettings.swift in Sources */,
 				D3CFF3DA0D7E0BBA781D6857 /* PetSettingsStore.swift in Sources */,
+				9F20BE6DD61E9A1BE9B8936D /* PetSnapZoneEvaluator.swift in Sources */,
 				0B249C0BEC9B48C0FB0E6FB5 /* PetWindowController.swift in Sources */,
+				A3C00DA4C584F09B32DC74C7 /* PetWindowSnapTargetEvaluator.swift in Sources */,
 				9A88EF15AD7DE4ACD4AFF580 /* SettingsViewController.swift in Sources */,
 				123D78FAE84C33B68A6AA40A /* SettingsWindowController.swift in Sources */,
 				1388FDA071D7DC9F141E5AE3 /* StatusItemController.swift in Sources */,
@@ -294,12 +323,15 @@
 				0BF0515AA5F1479F3D2C6261 /* AnimationAssetLoaderTests.swift in Sources */,
 				9EB470FD4372323421EEEAEB /* BehaviorEngineTests.swift in Sources */,
 				1A26970EF2A4337B3D23FD9D /* GIFFrameLoaderTests.swift in Sources */,
+				4C9F802289CBD0E521064659 /* PetAnimationSelectorTests.swift in Sources */,
 				D5D17A9AD6EFAA4F8FAF0C82 /* PetAnimatorTests.swift in Sources */,
 				6E65A5126659574C3EAFE97E /* PetDragControllerTests.swift in Sources */,
 				A9B7979013FFA8607AD8F4AF /* PetPlaceholderRendererTests.swift in Sources */,
 				2585E1FB7E27EB63C5F108F1 /* PetPositioningTests.swift in Sources */,
 				3710FCCCD1B46AE2EC207F7B /* PetSettingsStoreTests.swift in Sources */,
+				097D1522B37C69DD925B098A /* PetSnapZoneEvaluatorTests.swift in Sources */,
 				FA6AC51AA61427F27109FDD9 /* PetWindowControllerTests.swift in Sources */,
+				B1F8136D7ECCCDFB9F1D422B /* PetWindowSnapTargetEvaluatorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

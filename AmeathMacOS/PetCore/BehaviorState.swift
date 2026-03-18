@@ -2,6 +2,7 @@ enum BehaviorState: Equatable {
     case idle
     case wander
     case follow
+    case curious
     case rest
     case drag
 
@@ -12,6 +13,8 @@ enum BehaviorState: Equatable {
         case .wander:
             return "wander"
         case .follow:
+            return "follow"
+        case .curious:
             return "follow"
         case .rest:
             return "rest"

@@ -1,24 +1,38 @@
+import CoreGraphics
 import Foundation
 
 struct BehaviorEngine {
     let config: BehaviorConfig
 
-    func nextState(
+    func nextSnapshot(
         current: BehaviorState,
-        pointerDistance: Double,
+        petOrigin: CGPoint,
+        pointerLocation: CGPoint,
         elapsedIdle: TimeInterval,
         randomValue: Double
-    ) -> BehaviorState {
+    ) -> PetMotionSnapshot {
+        let dx = pointerLocation.x - petOrigin.x
+        let dy = pointerLocation.y - petOrigin.y
+        let pointerDistance = hypot(dx, dy)
+
         if current == .idle,
            elapsedIdle >= config.restTriggerIdleTime,
            randomValue >= 0.9 {
-            return .rest
+            return PetMotionSnapshot(state: .rest, target: nil)
         }
 
         if pointerDistance >= config.followDistance {
-            return .follow
+            return PetMotionSnapshot(state: .follow, target: pointerLocation)
         }
 
-        return current
+        if pointerDistance <= config.curiosityDistance, pointerDistance > 1 {
+            return PetMotionSnapshot(state: .curious, target: pointerLocation)
+        }
+
+        if current == .rest {
+            return PetMotionSnapshot(state: .wander, target: nil)
+        }
+
+        return PetMotionSnapshot(state: current, target: current == .follow || current == .curious ? pointerLocation : nil)
     }
 }

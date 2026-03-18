@@ -8,12 +8,23 @@ final class PetWindow: NSWindow {
 final class PetWindowController: NSWindowController {
     private let settingsStore: PetSettingsStore
     private let animator: PetAnimator
+    private let behaviorEngine: BehaviorEngine
+    private let foregroundWindowProvider: ForegroundWindowFrameProviding
+    private let animationSelector = PetAnimationSelector()
+    private let snapTargetEvaluator = PetWindowSnapTargetEvaluator()
     private let hostingView = PetHostingView(frame: NSRect(x: 0, y: 0, width: 160, height: 160))
 
     private var animationTimer: Timer?
     private var dragInitialOrigin: CGPoint?
     private var dragStartMouseLocation: CGPoint?
     private var currentSettings: PetSettings
+    private var currentBehaviorState: BehaviorState = .idle
+    private var motionTarget: CGPoint?
+    private var lastMotionUpdate = Date()
+    private var idleStartDate = Date()
+    private var restUntil: Date?
+    private var currentVariantIndex = 0
+    private var snapReturnOrigin: CGPoint?
     private(set) var isPaused = false
 
     var isPetVisible: Bool {
@@ -34,14 +45,17 @@ final class PetWindowController: NSWindowController {
 
     init(
         settingsStore: PetSettingsStore = PetSettingsStore(userDefaults: .standard),
-        animator: PetAnimator? = nil
+        animator: PetAnimator? = nil,
+        foregroundWindowProvider: ForegroundWindowFrameProviding = FrontmostWindowFrameProvider()
     ) {
         self.settingsStore = settingsStore
         self.currentSettings = (try? settingsStore.load()) ?? .defaults
+        self.behaviorEngine = BehaviorEngine(config: .live)
+        self.foregroundWindowProvider = foregroundWindowProvider
 
         let assetLoader = AnimationAssetLoader()
         let frameLoader = GIFFrameLoader()
-        let states: [BehaviorState] = [.idle, .wander, .follow, .rest, .drag]
+        let states: [BehaviorState] = [.idle, .wander, .follow, .curious, .rest, .drag]
         let assets: [BehaviorState: AnimationAsset] = Dictionary(uniqueKeysWithValues: states.compactMap { state in
             guard let asset = try? assetLoader.loadAsset(for: state) else {
                 return nil
@@ -60,7 +74,39 @@ final class PetWindowController: NSWindowController {
             }
             return (state, decoded.frameDelay)
         })
-        self.animator = animator ?? PetAnimator(assets: assets, frames: frames, frameIntervals: frameIntervals)
+        let namedResourceNames = ["idle1", "idle2", "idle3", "idle4", "screen1", "screen2", "screen3", "screen4", "move", "drag"]
+        let namedFrames: [String: [NSImage]] = Dictionary(uniqueKeysWithValues: namedResourceNames.compactMap { resourceName in
+            guard let decoded = try? frameLoader.loadFrames(named: resourceName) else {
+                return nil
+            }
+            return (resourceName, decoded.images)
+        })
+        let namedFrameIntervals: [String: TimeInterval] = Dictionary(uniqueKeysWithValues: namedResourceNames.compactMap { resourceName in
+            guard let decoded = try? frameLoader.loadFrames(named: resourceName) else {
+                return nil
+            }
+            return (resourceName, decoded.frameDelay)
+        })
+        let namedAssets: [String: AnimationAsset] = Dictionary(uniqueKeysWithValues: namedFrames.keys.map { resourceName in
+            (
+                resourceName,
+                AnimationAsset(
+                    frameRate: 12,
+                    loops: true,
+                    anchorX: 0.5,
+                    anchorY: 0.5,
+                    resourceName: resourceName
+                )
+            )
+        })
+        self.animator = animator ?? PetAnimator(
+            assets: assets,
+            frames: frames,
+            frameIntervals: frameIntervals,
+            namedAssets: namedAssets,
+            namedFrames: namedFrames,
+            namedFrameIntervals: namedFrameIntervals
+        )
 
         let window = PetWindow(
             contentRect: NSRect(x: currentSettings.lastKnownX, y: currentSettings.lastKnownY, width: 160, height: 160),
@@ -82,7 +128,7 @@ final class PetWindowController: NSWindowController {
         super.init(window: window)
 
         window.contentView = hostingView
-        self.animator.play(.idle)
+        playCurrentPresentation(visibleFrame: window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
         syncHostingView()
         scheduleAnimationTimer()
 
@@ -111,6 +157,13 @@ final class PetWindowController: NSWindowController {
 
     func setPaused(_ paused: Bool) {
         isPaused = paused
+        if paused {
+            currentBehaviorState = .rest
+            playCurrentPresentation(visibleFrame: window?.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
+            syncHostingView()
+        } else {
+            snapReturnOrigin = nil
+        }
     }
 
     func setFollowMouse(_ enabled: Bool) {
@@ -147,6 +200,16 @@ final class PetWindowController: NSWindowController {
         try? settingsStore.save(currentSettings)
     }
 
+    func updateBehaviorForTesting(pointerLocation: CGPoint) {
+        updateBehavior(pointerLocation: pointerLocation)
+    }
+
+    func syncPresentationForTesting(visibleFrame: CGRect, variantIndex: Int) {
+        currentVariantIndex = variantIndex
+        playCurrentPresentation(visibleFrame: visibleFrame)
+        syncHostingView()
+    }
+
     @objc
     private func handlePan(_ recognizer: NSPanGestureRecognizer) {
         guard let window else {
@@ -174,7 +237,8 @@ final class PetWindowController: NSWindowController {
             window.setFrameOrigin(clamped)
             persist(position: clamped)
         default:
-            animator.play(.idle)
+            currentBehaviorState = .idle
+            playCurrentPresentation(visibleFrame: window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
             syncHostingView()
             dragInitialOrigin = nil
             dragStartMouseLocation = nil
@@ -202,6 +266,11 @@ final class PetWindowController: NSWindowController {
     }
 
     private func advanceAnimation() {
+        if !isPaused, dragInitialOrigin == nil {
+            updateBehavior(pointerLocation: NSEvent.mouseLocation)
+        } else if let window {
+            playCurrentPresentation(visibleFrame: window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
+        }
         animator.tick()
         syncHostingView()
     }
@@ -209,6 +278,171 @@ final class PetWindowController: NSWindowController {
     private func syncHostingView() {
         hostingView.frameName = animator.currentFrameName
         hostingView.frameImage = animator.currentFrameImage
+    }
+
+    private func updateBehavior(pointerLocation: CGPoint) {
+        guard let window else { return }
+
+        let now = Date()
+        let elapsedIdle = now.timeIntervalSince(idleStartDate)
+        let visibleFrame = window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero
+        let currentOrigin = window.frame.origin
+
+        let desiredState: BehaviorState
+        var target = motionTarget
+
+        if let restUntil, restUntil > now {
+            desiredState = .rest
+            target = nil
+        } else if currentSettings.followMouse {
+            let snapshot = behaviorEngine.nextSnapshot(
+                current: currentBehaviorState,
+                petOrigin: currentOrigin,
+                pointerLocation: pointerLocation,
+                elapsedIdle: elapsedIdle,
+                randomValue: Double.random(in: 0...1)
+            )
+            desiredState = snapshot.state
+            target = snapshot.target
+        } else {
+            if let target, distance(from: currentOrigin, to: target) > behaviorEngine.config.targetThreshold {
+                desiredState = .wander
+            } else if elapsedIdle >= behaviorEngine.config.restTriggerIdleTime, Double.random(in: 0...1) >= 0.9 {
+                restUntil = now.addingTimeInterval(2)
+                desiredState = .rest
+                target = nil
+            } else {
+                desiredState = .wander
+                target = randomTarget(in: visibleFrame, petSize: window.frame.size)
+            }
+        }
+
+        motionTarget = target
+        applyBehaviorState(desiredState)
+
+        guard let target else { return }
+
+        let step: Double
+        switch desiredState {
+        case .follow:
+            step = behaviorEngine.config.followStep
+        case .curious:
+            step = behaviorEngine.config.curiousStep
+        case .wander:
+            step = behaviorEngine.config.wanderStep
+        default:
+            return
+        }
+
+        let updatedOrigin = stepToward(current: currentOrigin, target: target, step: step)
+        let clamped = PetPositioning.clamp(updatedOrigin, petSize: window.frame.size, visibleFrame: visibleFrame)
+        window.setFrameOrigin(clamped)
+        persist(position: clamped)
+
+        if distance(from: clamped, to: target) <= behaviorEngine.config.targetThreshold {
+            motionTarget = nil
+            idleStartDate = now
+            if !currentSettings.followMouse {
+                applyBehaviorState(.idle)
+            }
+        } else {
+            idleStartDate = now
+        }
+
+        lastMotionUpdate = now
+    }
+
+    private func applyBehaviorState(_ state: BehaviorState) {
+        guard currentBehaviorState != state else { return }
+        currentBehaviorState = state
+        if state == .idle || state == .rest {
+            currentVariantIndex = Int.random(in: 0..<4)
+        } else {
+            currentVariantIndex = 0
+        }
+        playCurrentPresentation(visibleFrame: window?.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
+        syncHostingView()
+        scheduleAnimationTimer()
+    }
+
+    private func playCurrentPresentation(visibleFrame: CGRect) {
+        let state = isPaused ? .rest : currentBehaviorState
+        let isSnapped = syncSnapWindowIfNeeded(visibleFrame: visibleFrame)
+        let resourceName = animationSelector.resourceName(
+            for: state,
+            isSnapped: isSnapped,
+            variantIndex: currentVariantIndex
+        )
+
+        if animator.currentFrameName == resourceName {
+            return
+        }
+
+        if !animator.playResource(named: resourceName) {
+            animator.play(state)
+        }
+        scheduleAnimationTimer()
+    }
+
+    @discardableResult
+    private func syncSnapWindowIfNeeded(visibleFrame: CGRect) -> Bool {
+        guard let window else { return false }
+
+        guard isPaused, currentSettings.screenSnapEnabled else {
+            if let snapReturnOrigin {
+                window.setFrameOrigin(snapReturnOrigin)
+                persist(position: snapReturnOrigin)
+                self.snapReturnOrigin = nil
+            }
+            return false
+        }
+
+        guard
+            let foregroundFrame = foregroundWindowProvider.frontmostWindowFrame(),
+            let snappedOrigin = snapTargetEvaluator.snapOrigin(
+                for: foregroundFrame,
+                petSize: window.frame.size,
+                visibleFrame: visibleFrame
+            )
+        else {
+            if let snapReturnOrigin {
+                window.setFrameOrigin(snapReturnOrigin)
+                persist(position: snapReturnOrigin)
+                self.snapReturnOrigin = nil
+            }
+            return false
+        }
+
+        if snapReturnOrigin == nil {
+            snapReturnOrigin = window.frame.origin
+        }
+
+        if window.frame.origin != snappedOrigin {
+            window.setFrameOrigin(snappedOrigin)
+            persist(position: snappedOrigin)
+        }
+
+        return true
+    }
+
+    private func stepToward(current: CGPoint, target: CGPoint, step: Double) -> CGPoint {
+        let dx = target.x - current.x
+        let dy = target.y - current.y
+        let distance = hypot(dx, dy)
+        guard distance > 0 else { return current }
+        let scale = min(step / distance, 1)
+        return CGPoint(x: current.x + dx * scale, y: current.y + dy * scale)
+    }
+
+    private func distance(from lhs: CGPoint, to rhs: CGPoint) -> Double {
+        hypot(rhs.x - lhs.x, rhs.y - lhs.y)
+    }
+
+    private func randomTarget(in visibleFrame: CGRect, petSize: CGSize) -> CGPoint {
+        CGPoint(
+            x: CGFloat.random(in: visibleFrame.minX...(visibleFrame.maxX - petSize.width)),
+            y: CGFloat.random(in: visibleFrame.minY...(visibleFrame.maxY - petSize.height))
+        )
     }
 
     private static func windowLevel(for priority: PetDisplayPriority) -> NSWindow.Level {

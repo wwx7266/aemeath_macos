@@ -70,4 +70,35 @@ final class PetAnimatorTests: XCTestCase {
 
         XCTAssertEqual(animator.currentFrameInterval, 0.2)
     }
+
+    func test_playResourceUsesNamedClip() {
+        let idleAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "idle1"
+        )
+        let screenAsset = AnimationAsset(
+            frameRate: 12,
+            loops: true,
+            anchorX: 0.5,
+            anchorY: 0.5,
+            resourceName: "screen1"
+        )
+        let animator = PetAnimator(
+            assets: [.idle: idleAsset],
+            frames: [.idle: [NSImage(size: NSSize(width: 16, height: 16))]],
+            frameIntervals: [.idle: 0.2],
+            namedAssets: ["screen1": screenAsset],
+            namedFrames: ["screen1": [NSImage(size: NSSize(width: 24, height: 24))]],
+            namedFrameIntervals: ["screen1": 0.3]
+        )
+
+        animator.playResource(named: "screen1")
+
+        XCTAssertEqual(animator.currentFrameName, "screen1")
+        XCTAssertEqual(animator.currentFrameImage?.size.width, 24)
+        XCTAssertEqual(animator.currentFrameInterval, 0.3)
+    }
 }
