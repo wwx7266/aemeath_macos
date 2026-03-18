@@ -3,12 +3,11 @@ import CoreGraphics
 enum PetDragController {
     static func updatedOrigin(
         initialOrigin: CGPoint,
-        dragStart: CGPoint,
-        currentPoint: CGPoint
+        translation: CGSize
     ) -> CGPoint {
         CGPoint(
-            x: initialOrigin.x + (currentPoint.x - dragStart.x),
-            y: initialOrigin.y + (currentPoint.y - dragStart.y)
+            x: initialOrigin.x + translation.width,
+            y: initialOrigin.y + translation.height
         )
     }
 }

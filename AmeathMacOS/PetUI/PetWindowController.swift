@@ -92,23 +92,22 @@ final class PetWindowController: NSWindowController {
             return
         }
 
-        let location = recognizer.location(in: hostingView)
-
         switch recognizer.state {
         case .began:
             animator.play(.drag)
             syncHostingView()
-            dragStartLocation = location
             dragInitialOrigin = window.frame.origin
         case .changed:
-            guard let dragStartLocation, let dragInitialOrigin else {
+            guard let dragInitialOrigin else {
                 return
             }
 
             let updatedOrigin = PetDragController.updatedOrigin(
                 initialOrigin: dragInitialOrigin,
-                dragStart: dragStartLocation,
-                currentPoint: location
+                translation: CGSize(
+                    width: recognizer.translation(in: hostingView).x,
+                    height: recognizer.translation(in: hostingView).y
+                )
             )
             let visibleFrame = window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero
             let clamped = PetPositioning.clamp(updatedOrigin, petSize: window.frame.size, visibleFrame: visibleFrame)
