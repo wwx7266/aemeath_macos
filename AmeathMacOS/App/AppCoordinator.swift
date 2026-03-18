@@ -4,6 +4,14 @@ final class AppCoordinator {
     private let settingsStore: PetSettingsStore
     private let petWindowController: PetWindowController
     private var settingsWindowController: SettingsWindowController?
+    private lazy var mainMenuController = MainMenuController(
+        onToggleVisibility: { [weak self] in self?.toggleVisibility() },
+        onTogglePause: { [weak self] in self?.togglePause() },
+        onToggleFollowMouse: { [weak self] in self?.toggleFollowMouse() },
+        onToggleClickThrough: { [weak self] in self?.toggleClickThrough() },
+        onOpenSettings: { [weak self] in self?.openSettings() },
+        onQuit: { [weak self] in self?.quit() }
+    )
     private lazy var statusItemController = StatusItemController(
         onToggleVisibility: { [weak self] in self?.toggleVisibility() },
         onTogglePause: { [weak self] in self?.togglePause() },
@@ -21,11 +29,18 @@ final class AppCoordinator {
     func start() {
         petWindowController.showPet()
         statusItemController.install()
+        mainMenuController.install()
         refreshMenuState()
     }
 
     private func refreshMenuState() {
         statusItemController.update(
+            isVisible: petWindowController.isPetVisible,
+            isPaused: petWindowController.isPaused,
+            followMouse: petWindowController.followMouseEnabled,
+            clickThrough: petWindowController.clickThroughEnabled
+        )
+        mainMenuController.update(
             isVisible: petWindowController.isPetVisible,
             isPaused: petWindowController.isPaused,
             followMouse: petWindowController.followMouseEnabled,

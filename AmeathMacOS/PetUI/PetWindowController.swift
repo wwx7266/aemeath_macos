@@ -6,6 +6,11 @@ final class PetWindow: NSWindow {
 }
 
 final class PetWindowController: NSWindowController {
+    private enum PausedPresentationPhase {
+        case base
+        case variant
+    }
+
     private let settingsStore: PetSettingsStore
     private let animator: PetAnimator
     private let behaviorEngine: BehaviorEngine
@@ -25,6 +30,10 @@ final class PetWindowController: NSWindowController {
     private var restUntil: Date?
     private var currentVariantIndex = 0
     private var snapReturnOrigin: CGPoint?
+    private var isPointerInteracting = false
+    private var pausedPresentationPhase: PausedPresentationPhase = .base
+    private var pausedPhaseDeadline: Date?
+    private var lastPausedSnapState: Bool?
     private(set) var isPaused = false
 
     var isPetVisible: Bool {
@@ -158,11 +167,14 @@ final class PetWindowController: NSWindowController {
     func setPaused(_ paused: Bool) {
         isPaused = paused
         if paused {
-            currentBehaviorState = .rest
+            resetPausedPresentationCycle()
             playCurrentPresentation(visibleFrame: window?.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
             syncHostingView()
         } else {
             snapReturnOrigin = nil
+            pausedPhaseDeadline = nil
+            pausedPresentationPhase = .base
+            lastPausedSnapState = nil
         }
     }
 
@@ -210,6 +222,10 @@ final class PetWindowController: NSWindowController {
         syncHostingView()
     }
 
+    func beginInteractionForTesting() {
+        isPointerInteracting = true
+    }
+
     @objc
     private func handlePan(_ recognizer: NSPanGestureRecognizer) {
         guard let window else {
@@ -218,6 +234,7 @@ final class PetWindowController: NSWindowController {
 
         switch recognizer.state {
         case .began:
+            isPointerInteracting = true
             animator.play(.drag)
             syncHostingView()
             dragInitialOrigin = window.frame.origin
@@ -237,6 +254,7 @@ final class PetWindowController: NSWindowController {
             window.setFrameOrigin(clamped)
             persist(position: clamped)
         default:
+            isPointerInteracting = false
             currentBehaviorState = .idle
             playCurrentPresentation(visibleFrame: window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
             syncHostingView()
@@ -269,6 +287,7 @@ final class PetWindowController: NSWindowController {
         if !isPaused, dragInitialOrigin == nil {
             updateBehavior(pointerLocation: NSEvent.mouseLocation)
         } else if let window {
+            updatePausedPresentationPhaseIfNeeded()
             playCurrentPresentation(visibleFrame: window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero)
         }
         animator.tick()
@@ -366,11 +385,16 @@ final class PetWindowController: NSWindowController {
     }
 
     private func playCurrentPresentation(visibleFrame: CGRect) {
-        let state = isPaused ? .rest : currentBehaviorState
         let isSnapped = syncSnapWindowIfNeeded(visibleFrame: visibleFrame)
+        if isPaused, lastPausedSnapState != isSnapped {
+            resetPausedPresentationCycle()
+            lastPausedSnapState = isSnapped
+        }
         let resourceName = animationSelector.resourceName(
-            for: state,
+            for: currentBehaviorState,
+            isPaused: isPaused,
             isSnapped: isSnapped,
+            usesVariantPool: isPaused && pausedPresentationPhase == .variant,
             variantIndex: currentVariantIndex
         )
 
@@ -379,7 +403,7 @@ final class PetWindowController: NSWindowController {
         }
 
         if !animator.playResource(named: resourceName) {
-            animator.play(state)
+            animator.play(isPaused ? .rest : currentBehaviorState)
         }
         scheduleAnimationTimer()
     }
@@ -405,6 +429,9 @@ final class PetWindowController: NSWindowController {
                 visibleFrame: visibleFrame
             )
         else {
+            guard !isPointerInteracting else {
+                return snapReturnOrigin != nil
+            }
             if let snapReturnOrigin {
                 window.setFrameOrigin(snapReturnOrigin)
                 persist(position: snapReturnOrigin)
@@ -423,6 +450,35 @@ final class PetWindowController: NSWindowController {
         }
 
         return true
+    }
+
+    private func updatePausedPresentationPhaseIfNeeded(now: Date = Date()) {
+        guard isPaused else { return }
+
+        if pausedPhaseDeadline == nil {
+            pausedPhaseDeadline = now.addingTimeInterval(Double.random(in: 30...120))
+            return
+        }
+
+        guard let pausedPhaseDeadline, now >= pausedPhaseDeadline else {
+            return
+        }
+
+        switch pausedPresentationPhase {
+        case .base:
+            pausedPresentationPhase = .variant
+            currentVariantIndex = Int.random(in: 0..<4)
+            self.pausedPhaseDeadline = now.addingTimeInterval(Double.random(in: 4...8))
+        case .variant:
+            pausedPresentationPhase = .base
+            self.pausedPhaseDeadline = now.addingTimeInterval(Double.random(in: 30...120))
+        }
+    }
+
+    private func resetPausedPresentationCycle() {
+        pausedPresentationPhase = .base
+        pausedPhaseDeadline = Date().addingTimeInterval(Double.random(in: 30...120))
+        currentVariantIndex = 0
     }
 
     private func stepToward(current: CGPoint, target: CGPoint, step: Double) -> CGPoint {

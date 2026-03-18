@@ -46,52 +46,43 @@ final class StatusItemController: NSObject {
     }
 
     private func rebuildMenu() {
-        let menu = NSMenu()
-        menu.addItem(NSMenuItem(title: isVisible ? "隐藏" : "显示", action: #selector(toggleVisibility), keyEquivalent: ""))
-        menu.addItem(NSMenuItem(title: isPaused ? "继续" : "暂停", action: #selector(togglePause), keyEquivalent: ""))
-
-        let followItem = NSMenuItem(title: "跟随鼠标", action: #selector(toggleFollowMouse), keyEquivalent: "")
-        followItem.state = followMouse ? .on : .off
-        menu.addItem(followItem)
-
-        let clickThroughItem = NSMenuItem(title: "鼠标穿透", action: #selector(toggleClickThrough), keyEquivalent: "")
-        clickThroughItem.state = clickThrough ? .on : .off
-        menu.addItem(clickThroughItem)
-
-        menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "设置", action: #selector(openSettings), keyEquivalent: ","))
-        menu.addItem(NSMenuItem(title: "退出", action: #selector(quit), keyEquivalent: "q"))
-        menu.items.forEach { $0.target = self }
-        statusItem.menu = menu
+        statusItem.menu = PetControlMenuBuilder.buildMenu(
+            isVisible: isVisible,
+            isPaused: isPaused,
+            followMouse: followMouse,
+            clickThrough: clickThrough,
+            target: self,
+            actionMap: .statusBar
+        )
     }
 
     @objc
-    private func toggleVisibility() {
+    func toggleVisibility() {
         onToggleVisibility()
     }
 
     @objc
-    private func togglePause() {
+    func togglePause() {
         onTogglePause()
     }
 
     @objc
-    private func toggleFollowMouse() {
+    func toggleFollowMouse() {
         onToggleFollowMouse()
     }
 
     @objc
-    private func toggleClickThrough() {
+    func toggleClickThrough() {
         onToggleClickThrough()
     }
 
     @objc
-    private func openSettings() {
+    func openSettings() {
         onOpenSettings()
     }
 
     @objc
-    private func quit() {
+    func quit() {
         onQuit()
     }
 }
