@@ -11,8 +11,8 @@ final class PetWindowController: NSWindowController {
     private let hostingView = PetHostingView(frame: NSRect(x: 0, y: 0, width: 160, height: 160))
 
     private var animationTimer: Timer?
-    private var dragStartLocation: CGPoint?
     private var dragInitialOrigin: CGPoint?
+    private var dragStartMouseLocation: CGPoint?
     private var currentSettings: PetSettings
 
     init(
@@ -97,17 +97,16 @@ final class PetWindowController: NSWindowController {
             animator.play(.drag)
             syncHostingView()
             dragInitialOrigin = window.frame.origin
+            dragStartMouseLocation = NSEvent.mouseLocation
         case .changed:
-            guard let dragInitialOrigin else {
+            guard let dragInitialOrigin, let dragStartMouseLocation else {
                 return
             }
 
             let updatedOrigin = PetDragController.updatedOrigin(
                 initialOrigin: dragInitialOrigin,
-                translation: CGSize(
-                    width: recognizer.translation(in: hostingView).x,
-                    height: recognizer.translation(in: hostingView).y
-                )
+                dragStartLocation: dragStartMouseLocation,
+                currentMouseLocation: NSEvent.mouseLocation
             )
             let visibleFrame = window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero
             let clamped = PetPositioning.clamp(updatedOrigin, petSize: window.frame.size, visibleFrame: visibleFrame)
@@ -116,15 +115,15 @@ final class PetWindowController: NSWindowController {
         default:
             animator.play(.idle)
             syncHostingView()
-            dragStartLocation = nil
             dragInitialOrigin = nil
+            dragStartMouseLocation = nil
         }
     }
 
     func beginDragForTesting(at point: CGPoint) {
         animator.play(.drag)
         syncHostingView()
-        dragStartLocation = point
+        dragStartMouseLocation = point
     }
 
     private func persist(position: CGPoint) {
