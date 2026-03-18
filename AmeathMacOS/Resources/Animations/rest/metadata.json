@@ -3,7 +3,5 @@
   "loops": false,
   "anchorX": 0.5,
   "anchorY": 0.5,
-  "frameNames": [
-    "rest-placeholder-1"
-  ]
+  "resourceName": "idle2"
 }

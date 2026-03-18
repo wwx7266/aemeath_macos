@@ -3,5 +3,5 @@ struct AnimationAsset: Decodable, Equatable {
     let loops: Bool
     let anchorX: Double
     let anchorY: Double
-    let frameNames: [String]
+    let resourceName: String
 }

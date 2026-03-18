@@ -1,3 +1,4 @@
+import AppKit
 import XCTest
 @testable import AmeathMacOS
 
@@ -8,18 +9,24 @@ final class PetAnimatorTests: XCTestCase {
             loops: true,
             anchorX: 0.5,
             anchorY: 0.5,
-            frameNames: ["idle-1", "idle-2"]
+            resourceName: "idle1"
         )
-        let animator = PetAnimator(assets: [.idle: asset])
+        let animator = PetAnimator(
+            assets: [.idle: asset],
+            frames: [.idle: [
+                NSImage(size: NSSize(width: 16, height: 16)),
+                NSImage(size: NSSize(width: 24, height: 24))
+            ]]
+        )
 
         animator.play(.idle)
-        XCTAssertEqual(animator.currentFrameName, "idle-1")
+        XCTAssertEqual(animator.currentFrameImage?.size.width, 16)
 
         animator.tick()
-        XCTAssertEqual(animator.currentFrameName, "idle-2")
+        XCTAssertEqual(animator.currentFrameImage?.size.width, 24)
 
         animator.tick()
-        XCTAssertEqual(animator.currentFrameName, "idle-1")
+        XCTAssertEqual(animator.currentFrameImage?.size.width, 16)
     }
 
     func test_nonLoopingAnimationStopsOnLastFrame() {
@@ -28,14 +35,20 @@ final class PetAnimatorTests: XCTestCase {
             loops: false,
             anchorX: 0.5,
             anchorY: 0.5,
-            frameNames: ["rest-1", "rest-2"]
+            resourceName: "idle2"
         )
-        let animator = PetAnimator(assets: [.rest: asset])
+        let animator = PetAnimator(
+            assets: [.rest: asset],
+            frames: [.rest: [
+                NSImage(size: NSSize(width: 12, height: 12)),
+                NSImage(size: NSSize(width: 20, height: 20))
+            ]]
+        )
 
         animator.play(.rest)
         animator.tick()
         animator.tick()
 
-        XCTAssertEqual(animator.currentFrameName, "rest-2")
+        XCTAssertEqual(animator.currentFrameImage?.size.width, 20)
     }
 }

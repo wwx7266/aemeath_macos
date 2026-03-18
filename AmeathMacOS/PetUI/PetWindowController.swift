@@ -1,10 +1,16 @@
 import AppKit
 
+final class PetWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+}
+
 final class PetWindowController: NSWindowController {
     private let settingsStore: PetSettingsStore
     private let animator: PetAnimator
     private let hostingView = PetHostingView(frame: NSRect(x: 0, y: 0, width: 160, height: 160))
 
+    private var animationTimer: Timer?
     private var dragStartLocation: CGPoint?
     private var dragInitialOrigin: CGPoint?
     private var currentSettings: PetSettings
@@ -17,6 +23,7 @@ final class PetWindowController: NSWindowController {
         self.currentSettings = (try? settingsStore.load()) ?? .defaults
 
         let assetLoader = AnimationAssetLoader()
+        let frameLoader = GIFFrameLoader()
         let states: [BehaviorState] = [.idle, .wander, .follow, .rest]
         let assets: [BehaviorState: AnimationAsset] = Dictionary(uniqueKeysWithValues: states.compactMap { state in
             guard let asset = try? assetLoader.loadAsset(for: state) else {
@@ -24,9 +31,15 @@ final class PetWindowController: NSWindowController {
             }
             return (state, asset)
         })
-        self.animator = animator ?? PetAnimator(assets: assets)
+        let frames: [BehaviorState: [NSImage]] = Dictionary(uniqueKeysWithValues: assets.compactMap { state, asset in
+            guard let actionFrames = try? frameLoader.loadFrames(named: asset.resourceName) else {
+                return nil
+            }
+            return (state, actionFrames)
+        })
+        self.animator = animator ?? PetAnimator(assets: assets, frames: frames)
 
-        let window = NSWindow(
+        let window = PetWindow(
             contentRect: NSRect(x: currentSettings.lastKnownX, y: currentSettings.lastKnownY, width: 160, height: 160),
             styleMask: [.borderless],
             backing: .buffered,
@@ -43,10 +56,10 @@ final class PetWindowController: NSWindowController {
 
         super.init(window: window)
 
-        hostingView.frameName = self.animator.currentFrameName
         window.contentView = hostingView
         self.animator.play(.idle)
-        hostingView.frameName = self.animator.currentFrameName
+        syncHostingView()
+        scheduleAnimationTimer()
 
         let pan = NSPanGestureRecognizer(target: self, action: #selector(handlePan(_:)))
         hostingView.addGestureRecognizer(pan)
@@ -57,10 +70,14 @@ final class PetWindowController: NSWindowController {
         nil
     }
 
+    deinit {
+        animationTimer?.invalidate()
+    }
+
     func showPet() {
         window?.setFrameOrigin(CGPoint(x: currentSettings.lastKnownX, y: currentSettings.lastKnownY))
         showWindow(nil)
-        window?.orderFrontRegardless()
+        window?.makeKeyAndOrderFront(nil)
     }
 
     @objc
@@ -99,5 +116,23 @@ final class PetWindowController: NSWindowController {
         currentSettings.lastKnownX = position.x
         currentSettings.lastKnownY = position.y
         try? settingsStore.save(currentSettings)
+    }
+
+    private func scheduleAnimationTimer() {
+        animationTimer?.invalidate()
+
+        animationTimer = Timer.scheduledTimer(withTimeInterval: animator.currentFrameInterval, repeats: true) { [weak self] _ in
+            self?.advanceAnimation()
+        }
+    }
+
+    private func advanceAnimation() {
+        animator.tick()
+        syncHostingView()
+    }
+
+    private func syncHostingView() {
+        hostingView.frameName = animator.currentFrameName
+        hostingView.frameImage = animator.currentFrameImage
     }
 }

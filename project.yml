@@ -11,7 +11,11 @@ targets:
       - path: AmeathMacOS/App
       - path: AmeathMacOS/PetCore
       - path: AmeathMacOS/PetUI
-      - path: AmeathMacOS/Resources
+      - path: AmeathMacOS/Resources/Animations
+        buildPhase: resources
+        type: folder
+      - path: AmeathMacOS/Resources/GIFs
+        buildPhase: resources
         type: folder
     settings:
       base:

@@ -2,19 +2,23 @@ import Foundation
 
 struct AnimationAssetLoader {
     let bundle: Bundle
-    let basePath: String
+    let basePaths: [String]
 
-    init(bundle: Bundle = .main, basePath: String = "Animations") {
+    init(bundle: Bundle = .main, basePaths: [String] = ["Animations", "Resources/Animations"]) {
         self.bundle = bundle
-        self.basePath = basePath
+        self.basePaths = basePaths
     }
 
     func loadAsset(for action: BehaviorState) throws -> AnimationAsset {
-        guard let url = bundle.url(
-            forResource: "metadata",
-            withExtension: "json",
-            subdirectory: "\(basePath)/\(action.resourceDirectoryName)"
-        ) else {
+        let url = basePaths.compactMap { basePath in
+            bundle.url(
+                forResource: "metadata",
+                withExtension: "json",
+                subdirectory: "\(basePath)/\(action.resourceDirectoryName)"
+            )
+        }.first
+
+        guard let url else {
             throw AnimationAssetLoaderError.missingMetadata(action.resourceDirectoryName)
         }
 
