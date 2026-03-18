@@ -40,6 +40,31 @@ final class PetWindowControllerTests: XCTestCase {
         XCTAssertEqual(animator.currentFrameName, "drag")
     }
 
+    func test_setClickThroughUpdatesWindowMouseHandling() {
+        let controller = PetWindowController()
+
+        controller.setClickThrough(true)
+
+        XCTAssertEqual(controller.window?.ignoresMouseEvents, true)
+    }
+
+    func test_setDisplayPriorityUpdatesWindowLevel() {
+        let controller = PetWindowController()
+
+        controller.setDisplayPriority(.desktop)
+
+        XCTAssertEqual(controller.window?.level, .normal)
+    }
+
+    func test_hidePetOrdersWindowOut() {
+        let controller = PetWindowController()
+
+        controller.showPet()
+        controller.hidePet()
+
+        XCTAssertEqual(controller.window?.isVisible, false)
+    }
+
     private static func emptyImage() -> NSImage {
         NSImage(size: NSSize(width: 16, height: 16))
     }

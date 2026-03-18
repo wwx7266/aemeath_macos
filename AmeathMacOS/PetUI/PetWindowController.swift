@@ -14,6 +14,19 @@ final class PetWindowController: NSWindowController {
     private var dragInitialOrigin: CGPoint?
     private var dragStartMouseLocation: CGPoint?
     private var currentSettings: PetSettings
+    private(set) var isPaused = false
+
+    var isPetVisible: Bool {
+        window?.isVisible ?? false
+    }
+
+    var followMouseEnabled: Bool {
+        currentSettings.followMouse
+    }
+
+    var clickThroughEnabled: Bool {
+        currentSettings.clickThrough
+    }
 
     init(
         settingsStore: PetSettingsStore = PetSettingsStore(userDefaults: .standard),
@@ -59,6 +72,8 @@ final class PetWindowController: NSWindowController {
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = false
         window.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
+        window.ignoresMouseEvents = currentSettings.clickThrough
+        window.level = Self.windowLevel(for: currentSettings.displayPriority)
 
         super.init(window: window)
 
@@ -84,6 +99,31 @@ final class PetWindowController: NSWindowController {
         window?.setFrameOrigin(CGPoint(x: currentSettings.lastKnownX, y: currentSettings.lastKnownY))
         showWindow(nil)
         window?.makeKeyAndOrderFront(nil)
+    }
+
+    func hidePet() {
+        window?.orderOut(nil)
+    }
+
+    func setPaused(_ paused: Bool) {
+        isPaused = paused
+    }
+
+    func setFollowMouse(_ enabled: Bool) {
+        currentSettings.followMouse = enabled
+        try? settingsStore.save(currentSettings)
+    }
+
+    func setClickThrough(_ enabled: Bool) {
+        currentSettings.clickThrough = enabled
+        window?.ignoresMouseEvents = enabled
+        try? settingsStore.save(currentSettings)
+    }
+
+    func setDisplayPriority(_ priority: PetDisplayPriority) {
+        currentSettings.displayPriority = priority
+        window?.level = Self.windowLevel(for: priority)
+        try? settingsStore.save(currentSettings)
     }
 
     @objc
@@ -148,5 +188,16 @@ final class PetWindowController: NSWindowController {
     private func syncHostingView() {
         hostingView.frameName = animator.currentFrameName
         hostingView.frameImage = animator.currentFrameImage
+    }
+
+    private static func windowLevel(for priority: PetDisplayPriority) -> NSWindow.Level {
+        switch priority {
+        case .desktop:
+            return .normal
+        case .floating:
+            return .floating
+        case .screenSaver:
+            return .screenSaver
+        }
     }
 }
