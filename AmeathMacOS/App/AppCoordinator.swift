@@ -3,6 +3,7 @@ import AppKit
 final class AppCoordinator {
     private let settingsStore: PetSettingsStore
     private let petWindowController: PetWindowController
+    private var settingsWindowController: SettingsWindowController?
     private lazy var statusItemController = StatusItemController(
         onToggleVisibility: { [weak self] in self?.toggleVisibility() },
         onTogglePause: { [weak self] in self?.togglePause() },
@@ -57,6 +58,13 @@ final class AppCoordinator {
     }
 
     private func openSettings() {
+        let controller = SettingsWindowController(settings: petWindowController.currentSettingsSnapshot) { [weak self] settings in
+            self?.petWindowController.apply(settings: settings)
+            self?.refreshMenuState()
+        }
+        settingsWindowController = controller
+        controller.showWindow(nil)
+        controller.window?.makeKeyAndOrderFront(nil)
     }
 
     private func quit() {

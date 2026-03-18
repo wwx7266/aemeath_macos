@@ -65,6 +65,30 @@ final class PetWindowControllerTests: XCTestCase {
         XCTAssertEqual(controller.window?.isVisible, false)
     }
 
+    func test_applySettingsPersistsUpdatedFlagsWithoutLosingPosition() throws {
+        let suiteName = "PetWindowControllerTests.applySettings"
+        let userDefaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        userDefaults.removePersistentDomain(forName: suiteName)
+        let store = PetSettingsStore(userDefaults: userDefaults)
+        var seeded = PetSettings.defaults
+        seeded.lastKnownX = 512
+        seeded.lastKnownY = 256
+        try store.save(seeded)
+
+        let controller = PetWindowController(settingsStore: store)
+        var updated = seeded
+        updated.followMouse = true
+        updated.clickThrough = true
+
+        controller.apply(settings: updated)
+
+        let loaded = try store.load()
+        XCTAssertEqual(loaded.followMouse, true)
+        XCTAssertEqual(loaded.clickThrough, true)
+        XCTAssertEqual(loaded.lastKnownX, 512)
+        XCTAssertEqual(loaded.lastKnownY, 256)
+    }
+
     private static func emptyImage() -> NSImage {
         NSImage(size: NSSize(width: 16, height: 16))
     }

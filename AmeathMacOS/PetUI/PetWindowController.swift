@@ -28,6 +28,10 @@ final class PetWindowController: NSWindowController {
         currentSettings.clickThrough
     }
 
+    var currentSettingsSnapshot: PetSettings {
+        currentSettings
+    }
+
     init(
         settingsStore: PetSettingsStore = PetSettingsStore(userDefaults: .standard),
         animator: PetAnimator? = nil
@@ -123,6 +127,23 @@ final class PetWindowController: NSWindowController {
     func setDisplayPriority(_ priority: PetDisplayPriority) {
         currentSettings.displayPriority = priority
         window?.level = Self.windowLevel(for: priority)
+        try? settingsStore.save(currentSettings)
+    }
+
+    func apply(settings: PetSettings) {
+        let previousSettings = currentSettings
+        currentSettings = settings
+
+        if previousSettings.scale != settings.scale {
+            let size = NSSize(width: 160 * settings.scale, height: 160 * settings.scale)
+            hostingView.frame = NSRect(origin: .zero, size: size)
+            window?.setContentSize(size)
+        }
+
+        window?.alphaValue = settings.opacity
+        window?.ignoresMouseEvents = settings.clickThrough
+        window?.level = Self.windowLevel(for: settings.displayPriority)
+
         try? settingsStore.save(currentSettings)
     }
 
