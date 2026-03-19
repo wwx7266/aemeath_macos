@@ -1,3 +1,11 @@
-.worktrees/
-release/
 .DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.uv-cache/
+.eggs/
+.venv/
+.venv-pkg/
+build/
+dist/
+release/

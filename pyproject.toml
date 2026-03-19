@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aemeath-macos"
+version = "2.0.0"
+description = "macOS desktop pet port of ameath-reference using PySide6 and PyObjC"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "Pillow>=11.3.0",
+  "PyObjC-core>=12.0",
+  "PyObjC-framework-Cocoa>=12.0",
+  "PySide6>=6.10.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pyinstaller==6.11.1",
+  "pytest>=8.4.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
